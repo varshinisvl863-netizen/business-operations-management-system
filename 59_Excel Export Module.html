@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Excel Export Module</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f4f4;
+    padding:20px;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+    background:white;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+h1{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+}
+
+table, th, td{
+    border:1px solid #ddd;
+}
+
+th{
+    background:#28a745;
+    color:white;
+}
+
+th, td{
+    padding:12px;
+    text-align:center;
+}
+
+button{
+    margin-top:20px;
+    padding:12px 20px;
+    background:#28a745;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#218838;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Excel Export Module</h1>
+
+    <table id="dataTable">
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Department</th>
+            <th>Salary</th>
+        </tr>
+        <tr>
+            <td>1</td>
+            <td>John</td>
+            <td>IT</td>
+            <td>50000</td>
+        </tr>
+        <tr>
+            <td>2</td>
+            <td>Emma</td>
+            <td>HR</td>
+            <td>45000</td>
+        </tr>
+        <tr>
+            <td>3</td>
+            <td>David</td>
+            <td>Finance</td>
+            <td>55000</td>
+        </tr>
+    </table>
+
+    <button onclick="exportExcel()">Export to Excel</button>
+</div>
+
+<script>
+function exportExcel() {
+    let table = document.getElementById("dataTable");
+    let html = table.outerHTML;
+
+    let url = 'data:application/vnd.ms-excel,' + encodeURIComponent(html);
+
+    let link = document.createElement("a");
+    link.href = url;
+    link.download = "EmployeeData.xls";
+
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+}
+</script>
+
+</body>
+</html>

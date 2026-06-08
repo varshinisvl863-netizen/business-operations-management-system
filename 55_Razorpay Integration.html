@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Razorpay Payment Integration</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f4f4f4;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    width:400px;
+    background:#fff;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+    text-align:center;
+}
+
+h2{
+    margin-bottom:20px;
+    color:#333;
+}
+
+.amount{
+    font-size:28px;
+    color:#28a745;
+    margin-bottom:20px;
+}
+
+button{
+    background:#3399cc;
+    color:#fff;
+    border:none;
+    padding:12px 25px;
+    border-radius:5px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+button:hover{
+    background:#287aa9;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Razorpay Payment Demo</h2>
+
+    <div class="amount">
+        ₹999
+    </div>
+
+    <button id="rzp-button">
+        Pay with Razorpay
+    </button>
+</div>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<script>
+document.getElementById("rzp-button").onclick = function(e){
+
+    var options = {
+        "key": "YOUR_RAZORPAY_KEY_ID",
+        "amount": "99900",
+        "currency": "INR",
+        "name": "My Store",
+        "description": "Product Purchase",
+        "image": "https://via.placeholder.com/100",
+        "handler": function (response){
+            alert(
+                "Payment Successful\n\nPayment ID: "
+                + response.razorpay_payment_id
+            );
+        },
+        "prefill": {
+            "name": "Customer Name",
+            "email": "customer@example.com",
+            "contact": "9876543210"
+        },
+        "theme": {
+            "color": "#3399cc"
+        }
+    };
+
+    var rzp = new Razorpay(options);
+    rzp.open();
+
+    e.preventDefault();
+}
+</script>
+
+</body>
+</html>

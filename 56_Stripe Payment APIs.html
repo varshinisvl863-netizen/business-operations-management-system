@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stripe Payment Demo</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f4f4f4;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.payment-container{
+    width:400px;
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.2);
+    text-align:center;
+}
+
+h2{
+    margin-bottom:20px;
+}
+
+.price{
+    font-size:28px;
+    color:#28a745;
+    margin-bottom:20px;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:#635bff;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+button:hover{
+    background:#5147e5;
+}
+
+.success{
+    margin-top:15px;
+    color:green;
+    display:none;
+}
+</style>
+</head>
+<body>
+
+<div class="payment-container">
+    <h2>Stripe Payment</h2>
+
+    <div class="price">₹999</div>
+
+    <input type="text" placeholder="Card Holder Name">
+    <input type="text" placeholder="Card Number">
+    <input type="text" placeholder="MM/YY">
+    <input type="password" placeholder="CVV">
+
+    <button onclick="makePayment()">Pay Now</button>
+
+    <div class="success" id="successMsg">
+        Payment Processed Successfully!
+    </div>
+</div>
+
+<script>
+function makePayment(){
+    document.getElementById("successMsg").style.display = "block";
+}
+</script>
+
+</body>
+</html>

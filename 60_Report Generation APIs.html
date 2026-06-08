@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Report Generation System</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f4f4;
+    padding:20px;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+    background:#fff;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+h1{
+    text-align:center;
+    color:#333;
+    margin-bottom:20px;
+}
+
+.form-group{
+    margin-bottom:15px;
+}
+
+label{
+    display:block;
+    margin-bottom:5px;
+    font-weight:bold;
+}
+
+input, select{
+    width:100%;
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+button{
+    background:#007bff;
+    color:white;
+    border:none;
+    padding:12px 20px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#0056b3;
+}
+
+.report{
+    margin-top:25px;
+    padding:20px;
+    border:1px solid #ddd;
+    border-radius:5px;
+    display:none;
+}
+
+.report h2{
+    margin-bottom:15px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+table, th, td{
+    border:1px solid #ddd;
+}
+
+th{
+    background:#007bff;
+    color:white;
+}
+
+th, td{
+    padding:10px;
+    text-align:center;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Report Generation System</h1>
+
+    <div class="form-group">
+        <label>Report Name</label>
+        <input type="text" id="reportName" placeholder="Enter Report Name">
+    </div>
+
+    <div class="form-group">
+        <label>Report Type</label>
+        <select id="reportType">
+            <option>Sales Report</option>
+            <option>Employee Report</option>
+            <option>Inventory Report</option>
+            <option>Finance Report</option>
+        </select>
+    </div>
+
+    <button onclick="generateReport()">Generate Report</button>
+
+    <div class="report" id="reportSection">
+        <h2 id="title"></h2>
+
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Status</th>
+            </tr>
+
+            <tr>
+                <td>1</td>
+                <td>Sample Data 1</td>
+                <td>Completed</td>
+            </tr>
+
+            <tr>
+                <td>2</td>
+                <td>Sample Data 2</td>
+                <td>Pending</td>
+            </tr>
+
+            <tr>
+                <td>3</td>
+                <td>Sample Data 3</td>
+                <td>Completed</td>
+            </tr>
+        </table>
+    </div>
+
+</div>
+
+<script>
+function generateReport(){
+
+    let reportName =
+        document.getElementById("reportName").value;
+
+    let reportType =
+        document.getElementById("reportType").value;
+
+    if(reportName === ""){
+        alert("Please enter report name");
+        return;
+    }
+
+    document.getElementById("title").innerHTML =
+        reportName + " - " + reportType;
+
+    document.getElementById("reportSection").style.display =
+        "block";
+}
+</script>
+
+</body>
+</html>

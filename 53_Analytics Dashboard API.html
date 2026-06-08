@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Analytics Dashboard</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f4f6f9;
+}
+
+.header{
+    background:#2c3e50;
+    color:white;
+    padding:20px;
+    text-align:center;
+}
+
+.dashboard{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+    padding:20px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+    text-align:center;
+}
+
+.card h3{
+    color:#555;
+    margin-bottom:10px;
+}
+
+.card p{
+    font-size:30px;
+    font-weight:bold;
+    color:#3498db;
+}
+
+.table-container{
+    margin:20px;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+table th,
+table td{
+    border:1px solid #ddd;
+    padding:12px;
+    text-align:center;
+}
+
+table th{
+    background:#3498db;
+    color:white;
+}
+
+.chart{
+    margin:20px;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+.bar{
+    height:30px;
+    background:#3498db;
+    margin:10px 0;
+    color:white;
+    padding-left:10px;
+    line-height:30px;
+    border-radius:5px;
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+    <h1>Analytics Dashboard</h1>
+</div>
+
+<div class="dashboard">
+    <div class="card">
+        <h3>Total Users</h3>
+        <p>1,250</p>
+    </div>
+
+    <div class="card">
+        <h3>Total Orders</h3>
+        <p>850</p>
+    </div>
+
+    <div class="card">
+        <h3>Revenue</h3>
+        <p>$15,600</p>
+    </div>
+
+    <div class="card">
+        <h3>Visitors</h3>
+        <p>5,430</p>
+    </div>
+</div>
+
+<div class="chart">
+    <h2>Monthly Sales</h2>
+
+    <div class="bar" style="width:80%;">January</div>
+    <div class="bar" style="width:60%;">February</div>
+    <div class="bar" style="width:90%;">March</div>
+    <div class="bar" style="width:70%;">April</div>
+    <div class="bar" style="width:95%;">May</div>
+</div>
+
+<div class="table-container">
+    <h2>Recent Analytics Data</h2>
+    <br>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>User</th>
+            <th>Activity</th>
+            <th>Date</th>
+        </tr>
+
+        <tr>
+            <td>1</td>
+            <td>John</td>
+            <td>Login</td>
+            <td>08-06-2026</td>
+        </tr>
+
+        <tr>
+            <td>2</td>
+            <td>Emma</td>
+            <td>Purchase</td>
+            <td>08-06-2026</td>
+        </tr>
+
+        <tr>
+            <td>3</td>
+            <td>David</td>
+            <td>Registration</td>
+            <td>07-06-2026</td>
+        </tr>
+
+        <tr>
+            <td>4</td>
+            <td>Sophia</td>
+            <td>Logout</td>
+            <td>07-06-2026</td>
+        </tr>
+    </table>
+</div>
+
+</body>
+</html>

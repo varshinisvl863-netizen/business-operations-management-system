@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Socket.IO Communication</title>
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background:#f4f4f4;
+            text-align:center;
+            padding:50px;
+        }
+
+        .container{
+            max-width:600px;
+            margin:auto;
+            background:white;
+            padding:20px;
+            border-radius:10px;
+            box-shadow:0 0 10px rgba(0,0,0,0.2);
+        }
+
+        input{
+            width:70%;
+            padding:10px;
+        }
+
+        button{
+            padding:10px 20px;
+            background:#28a745;
+            color:white;
+            border:none;
+            cursor:pointer;
+        }
+
+        #messages{
+            margin-top:20px;
+            text-align:left;
+            height:300px;
+            overflow-y:auto;
+            border:1px solid #ddd;
+            padding:10px;
+        }
+
+        .message{
+            background:#e9ecef;
+            padding:8px;
+            margin:5px 0;
+            border-radius:5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Socket.IO Communication Demo</h2>
+
+    <input type="text" id="messageInput" placeholder="Enter Message">
+    <button onclick="sendMessage()">Send</button>
+
+    <div id="messages"></div>
+</div>
+
+<script src="http://localhost:5000/socket.io/socket.io.js"></script>
+
+<script>
+const socket = io("http://localhost:5000");
+
+socket.on("connect", () => {
+    addMessage("Connected: " + socket.id);
+});
+
+socket.on("receiveMessage", (msg) => {
+    addMessage(msg);
+});
+
+function sendMessage(){
+    const input = document.getElementById("messageInput");
+
+    if(input.value.trim() !== ""){
+        socket.emit("sendMessage", input.value);
+        input.value = "";
+    }
+}
+
+function addMessage(text){
+    const div = document.createElement("div");
+    div.classList.add("message");
+    div.textContent = text;
+
+    document.getElementById("messages").appendChild(div);
+}
+</script>
+
+</body>
+</html>
